@@ -28,9 +28,13 @@ Subject to the signed agreement, a commercial license is meant to grant:
 
 ## Patent-pending technology
 
-The journal practices technology that is **patent pending (U.S. Provisional Application 63/912,083)**. A commercial license is intended to include, alongside the copyright license, a license under the related patent rights for the licensed use, as set out in the signed agreement.
+The journal practices technology that is **patent pending (U.S. provisional applications 64/210,450 and 64/210,486; see the README's Related patent work)**. A commercial license is intended to include, alongside the copyright license, a license under the related patent rights for the licensed use, as set out in the signed agreement.
 
 (Separately, section 11 of the AGPL grants recipients of the AGPL-licensed code a patent license for the claims that code practices. A commercial license covers use outside the AGPL's terms.)
+
+## Pilot and integration tools
+
+The off-machine verified-copy builder, restart-identity tools, ROS 2 bridge node and authority export packet are separate commercial tools, not part of the AGPL repository. They are supplied under an evaluation licence during pilots and licensed with a commercial agreement.
 
 ## Price
 
@@ -44,4 +48,4 @@ Please include your organization, what you want to build, and how you plan to de
 
 ---
 
-Copyright (C) 2026 Steffan Douglas Haskins. Patent pending, U.S. Provisional 63/912,083.
+Copyright (C) 2026 Steffan Douglas Haskins. Patent pending, U.S. applications 64/210,450 and 64/210,486.

@@ -1,5 +1,7 @@
 # Kairos-Bridge AI Journal
 
+**v0.2.1 (December 3, 2026)** is a documentation-only update of v0.2.0: patent notices corrected and pilot tooling clarified. The software is unchanged and still reports version 0.2.0.
+
 **The bridge to remembrance.**
 
 **One journal for the AI apps you approve.**
@@ -275,9 +277,7 @@ examples/         ready-to-edit configs for Claude Desktop and Cursor
 
 ## Related patent work
 
-**Patent pending:** *Harmonic Orchestration System for AI Agents*, U.S. application **19/860,331**. Inventor: **Steffan Douglas Haskins**. Related provisional application: **63/912,083**.
-
-The utility application's submission and payment were acknowledged by the USPTO on November 2, 2026. The application concerns related orchestration work; this notice does not assert that every Journal feature is covered or that a patent has been granted. The earlier provisional references in the license explanation below are retained separately from this current filing update.
+**Patent pending.** U.S. provisional patent applications **64/210,450** and **64/210,486**, filed December 2, 2026 (inventor: **Steffan Douglas Haskins**), relate to technology used in Kairos. A separate U.S. application, **19/860,331** (*Harmonic Orchestration System for AI Agents*; related provisional **63/912,083**), concerns related orchestration work. These notices do not assert that every Journal feature is covered or that any patent has been granted. These are U.S. applications only; no patent rights outside the United States are claimed.
 
 Commercial terms, including any royalty arrangements, are undisclosed. The published software license governs the rights it grants.
 
@@ -295,15 +295,17 @@ Kairos Journal is free, open-source software under the **GNU Affero General Publ
 - **Credit must stay.** Under an additional term allowed by section 7(b) of the license, every copy and every changed version must keep the notices "Copyright (C) 2026 Steffan Douglas Haskins" and "Kairos Journal, created by Steffan Douglas Haskins", including on any screen that shows legal notices. See `NOTICE`.
 - **No warranty.** It comes as is (sections 15 and 16).
 
-**Patents, an honest note.** Patent pending, U.S. Provisional 63/912,083. Section 11 of the AGPLv3 says that each contributor gives everyone who receives the code a **free (royalty-free), worldwide patent license** for any patent claims the contributor owns or controls that the code itself practices, covering making, using, selling and modifying it. In practice, if the patent issues and this code uses what it claims, people using or changing this code under the AGPL cannot be charged patent royalties for that use. The patent can still matter for products that don't use this code. **Steffan should review this with a patent attorney before any public release.** Publishing the code could also count as a public disclosure of the invention, so the timing relative to the nonprovisional filing matters too.
+**Patents.** Patent pending (U.S. applications listed under [Related patent work](#related-patent-work)). Section 11 of the AGPLv3 says that each contributor gives everyone who receives the code a **free (royalty-free), worldwide patent license** for any patent claims the contributor owns or controls that the code itself practices, covering making, using, selling and modifying it. In practice, if a patent issues and this code uses what it claims, people using or changing this code under the AGPL cannot be charged patent royalties for that use. A patent can still matter for products that don't use this code.
 
 **Commercial licenses.** As the copyright holder, Steffan can also offer the same code under separate commercial terms (dual licensing). See [Commercial use](#commercial-use) below.
 
-Patent pending, U.S. Provisional 63/912,083.
+Patent pending: U.S. applications 64/210,450 and 64/210,486.
 
 ## Commercial use
 
-The journal is **free for everyone under the AGPL**. Companies that want to build it into a **closed-source product or service**, for example an AI assistant's memory feature, without sharing their source code under the AGPL can get a **separate paid commercial license** from Steffan Douglas Haskins. That license is meant to cover use without the AGPL's share-alike obligations, negotiated attribution and terms, and the patent-pending technology (U.S. Provisional 63/912,083).
+The journal is **free for everyone under the AGPL**. Companies that want to build it into a **closed-source product or service**, for example an AI assistant's memory feature, without sharing their source code under the AGPL can get a **separate paid commercial license** from Steffan Douglas Haskins. That license is meant to cover use without the AGPL's share-alike obligations, negotiated attribution and terms, and the patent-pending technology (see [Related patent work](#related-patent-work)).
+
+**Pilot and integration tools** (the off-machine verified-copy builder, restart-identity tools, ROS 2 bridge node and authority export packet) are separate commercial tools. They are not part of this repository and are supplied under an evaluation licence during pilots.
 
 See [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md) for a plain-language summary. It is not a contract: final terms are set only in a signed agreement, and there is no published price. Contact: **steffan.haskins@gmail.com**.
 
