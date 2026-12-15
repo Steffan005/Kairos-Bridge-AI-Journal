@@ -11,7 +11,7 @@ import http from "node:http";
 import { randomBytes } from "node:crypto";
 import { createStaging } from "../src/service.js";
 import { stagingSettings } from "../src/deployment.js";
-import { CLAUDE_CONNECTOR_CLIENT_ID, CHATGPT_CONNECTOR_CLIENT_ID, CURSOR_CONNECTOR_CLIENT_ID, GROK_CONNECTOR_CLIENT_ID, MUSE_CONNECTOR_CLIENT_ID, MUSE_CONNECTOR_REDIRECT_URI, isGeminiConnectorClientId, isStagingClientAllowed } from "../src/auth.js";
+import { ANTIGRAVITY_CONNECTOR_CLIENT_ID, CLAUDE_CONNECTOR_CLIENT_ID, CHATGPT_CONNECTOR_CLIENT_ID, CURSOR_CONNECTOR_CLIENT_ID, GROK_CONNECTOR_CLIENT_ID, MUSE_CONNECTOR_CLIENT_ID, MUSE_CONNECTOR_REDIRECT_URI, isGeminiConnectorClientId, isStagingClientAllowed } from "../src/auth.js";
 
 const baseURL = "https://journal.example.test";
 const revision = "1".repeat(40);
@@ -36,6 +36,8 @@ test("staging configuration rejects ambiguous or insecure deployment settings", 
   assert.equal(isStagingClientAllowed(GROK_CONNECTOR_CLIENT_ID), true);
   assert.equal(isStagingClientAllowed(CURSOR_CONNECTOR_CLIENT_ID), true);
   assert.equal(isStagingClientAllowed("https://www.cursor.com/agents/mcp/oauth/callback"), false);
+  assert.equal(isStagingClientAllowed(ANTIGRAVITY_CONNECTOR_CLIENT_ID), true);
+  assert.equal(isStagingClientAllowed("https://antigravity.google/oauth-callback"), false);
   assert.equal(isStagingClientAllowed(MUSE_CONNECTOR_CLIENT_ID), false);
   assert.equal(isStagingClientAllowed(MUSE_CONNECTOR_REDIRECT_URI), false);
   for (const clientId of ["https://claude.ai", "https://claude.ai/oauth/claude-code-client-metadata", CLAUDE_CONNECTOR_CLIENT_ID + "?copy=1", "https://claude.ai.evil.example/oauth/mcp-oauth-client-metadata",
@@ -47,7 +49,11 @@ test("staging configuration rejects ambiguous or insecure deployment settings", 
     "https://grok.com:443/oauth/mcp-client.json", "https://console.x.ai/oauth/mcp-client.json",
     CURSOR_CONNECTOR_CLIENT_ID + "?copy=1", CURSOR_CONNECTOR_CLIENT_ID + "#copy", CURSOR_CONNECTOR_CLIENT_ID + "/",
     "https://cursor.com.evil.example/oauth/mcp-client.json", "https://user@cursor.com/oauth/mcp-client.json", "http://cursor.com/oauth/mcp-client.json",
-    "https://cursor.com:443/oauth/mcp-client.json", "https://www.cursor.com/oauth/mcp-client.json"]) assert.equal(isStagingClientAllowed(clientId), false);
+    "https://cursor.com:443/oauth/mcp-client.json", "https://www.cursor.com/oauth/mcp-client.json",
+    ANTIGRAVITY_CONNECTOR_CLIENT_ID + "?copy=1", ANTIGRAVITY_CONNECTOR_CLIENT_ID + "#copy", ANTIGRAVITY_CONNECTOR_CLIENT_ID + "/",
+    "https://antigravity.google.evil.example/oauth/client-metadata.json", "https://user@antigravity.google/oauth/client-metadata.json", "http://antigravity.google/oauth/client-metadata.json",
+    "https://antigravity.google:443/oauth/client-metadata.json", "https://www.antigravity.google/oauth/client-metadata.json",
+    "https://antigravity.google.com/oauth/client-metadata.json"]) assert.equal(isStagingClientAllowed(clientId), false);
   const settings = { baseURL, directory: "/var/data/kairos", secret: "s".repeat(32), inviteCode: "i".repeat(32), sourceRevision: revision, port: 10000 };
   assert.equal(stagingSettings(settings).listenHost, "0.0.0.0");
   assert.equal(stagingSettings(settings).trustedEdge, undefined);
